@@ -313,10 +313,14 @@ export function injectPhotoPageSeo(
     /<meta\s+name="twitter:image:alt"[^>]*>/i,
     '<meta name="twitter:image:alt" content="ClearFrame free video and photo watermark remover and upscaler" />'
   );
-  html = html.replace(
-    /<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/i,
-    `<script type="application/ld+json">${jsonLd}</script>`
-  );
+  let replacedJsonLd = false;
+  html = html.replace(/<script\s+type="application\/ld\+json">[\s\S]*?<\/script>\s*/gi, () => {
+    if (!replacedJsonLd) {
+      replacedJsonLd = true;
+      return `<script type="application/ld+json">${jsonLd}</script>\n    `;
+    }
+    return '';
+  });
 
   const staticReplacement = `<div id="root">${renderPhotoStaticBody(page, true)}</div>\n    <noscript>${renderPhotoStaticBody(page, false)}</noscript>`;
   if (/<div\s+id="root">[\s\S]*?<\/noscript>/i.test(html)) {

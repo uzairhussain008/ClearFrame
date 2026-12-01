@@ -250,6 +250,9 @@ test('photoPages SEO helpers produce unique raw HTML meta, single H1, 4 exact FA
       assert.ok(rendered.includes('<meta property="og:image:alt" content="ClearFrame free video and photo watermark remover and upscaler" />'));
       assert.ok(rendered.includes('<meta name="twitter:image:alt" content="ClearFrame free video and photo watermark remover and upscaler" />'));
       assert.equal((rendered.match(/<h1>/g) || []).length, 1);
+      assert.equal((rendered.match(/<script\s+type="application\/ld\+json">/gi) || []).length, 1);
+      assert.equal(rendered.includes('"#organization"'), false);
+      assert.equal(rendered.includes('"#website"'), false);
       assert.ok(rendered.includes(`<h1>${page.h1}</h1>`));
       assert.ok(rendered.includes('<noscript>'));
       assert.ok(rendered.includes('"@type":"SoftwareApplication"'));

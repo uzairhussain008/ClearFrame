@@ -92,6 +92,9 @@ test('injectLandingPageSeo injects hardcoded https://clearframe.ai.studio URLs a
         assert.ok(rendered.includes('<meta property="og:image:alt" content="ClearFrame free video and photo watermark remover and upscaler" />'));
         assert.ok(rendered.includes('<meta name="twitter:image:alt" content="ClearFrame free video and photo watermark remover and upscaler" />'));
         assert.equal((rendered.match(/<h1\b/g) || []).length, 1);
+        assert.equal((rendered.match(/<script\s+type="application\/ld\+json">/gi) || []).length, 1);
+        assert.equal(rendered.includes('"#organization"'), false);
+        assert.equal(rendered.includes('"#website"'), false);
         assert.ok(rendered.includes('"@type":"SoftwareApplication"'));
         assert.ok(rendered.includes('"@type":"FAQPage"'));
         assert.equal(rendered.includes('Free Video Watermark Remover &amp; 4K Upscaler'), false);

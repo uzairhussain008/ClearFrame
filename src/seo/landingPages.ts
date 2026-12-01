@@ -24,7 +24,7 @@ export interface LandingPageData {
 }
 
 export const SITE_URL = 'https://clearframe.ai.studio';
-export const LAST_MODIFIED = '2026-11-30';
+export const LAST_MODIFIED = '2026-12-01';
 
 export const LANDING_PAGES: Record<'/remove-video-watermark' | '/4k-video-upscaler', LandingPageData> = {
   '/remove-video-watermark': {
@@ -381,10 +381,14 @@ export function injectLandingPageSeo(
     /<meta\s+name="twitter:image:alt"[^>]*>/i,
     '<meta name="twitter:image:alt" content="ClearFrame free video and photo watermark remover and upscaler" />'
   );
-  html = html.replace(
-    /<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/i,
-    `<script type="application/ld+json">${jsonLd}</script>`
-  );
+  let replacedJsonLd = false;
+  html = html.replace(/<script\s+type="application\/ld\+json">[\s\S]*?<\/script>\s*/gi, () => {
+    if (!replacedJsonLd) {
+      replacedJsonLd = true;
+      return `<script type="application/ld+json">${jsonLd}</script>\n    `;
+    }
+    return '';
+  });
   const staticReplacement = `<div id="root">${renderLandingPageHtml(page, true)}</div>\n    <noscript>${renderLandingPageHtml(page, false)}</noscript>`;
   if (/<div\s+id="root">[\s\S]*?<\/noscript>/i.test(html)) {
     html = html.replace(/<div\s+id="root">[\s\S]*?<\/noscript>/i, staticReplacement);
