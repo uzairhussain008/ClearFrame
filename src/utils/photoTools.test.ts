@@ -230,36 +230,50 @@ test('lanczosUpscaleRgba scales 2x and 4x cleanly', () => {
 
 test('photoPages SEO helpers produce unique raw HTML meta, single H1, 4 exact FAQs, SoftwareApplication JSON-LD without ratings, and internal links', () => {
   const indexHtml = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
+  const prodLikeHtml = indexHtml.replace(
+    /<script type="module" src="\/src\/main\.tsx"><\/script>\s*/i,
+    ''
+  );
   const pages = [PHOTO_PAGES['/remove-photo-watermark'], PHOTO_PAGES['/photo-upscaler']];
   assert.notEqual(pages[0].title, pages[1].title);
   assert.notEqual(pages[0].description, pages[1].description);
 
-  for (const page of pages) {
-    assert.ok(getPhotoPageByPath(page.path));
-    assert.equal(page.faqs.length, 4);
-    const rendered = injectPhotoPageSeo(indexHtml, page);
-    assert.ok(rendered.includes(`<title>${page.title}</title>`));
-    assert.ok(rendered.includes(`<meta name="description" content="${page.description}" />`));
-    assert.ok(rendered.includes(`<link rel="canonical" href="https://clearframe.ai.studio${page.path}" />`));
-    assert.ok(rendered.includes('<meta property="og:image" content="https://clearframe.ai.studio/og-card.png" />'));
-    assert.equal((rendered.match(/<h1>/g) || []).length, 1);
-    assert.ok(rendered.includes(`<h1>${page.h1}</h1>`));
-    assert.ok(rendered.includes('<noscript>'));
-    assert.ok(rendered.includes('"@type":"SoftwareApplication"'));
-    assert.ok(rendered.includes('"@type":"FAQPage"'));
-    assert.equal(rendered.toLowerCase().includes('aggregaterating'), false);
-    for (const faq of page.faqs) {
-      assert.ok(rendered.includes(faq.question));
-      assert.ok(rendered.includes(faq.answer));
-    }
-    for (const href of [
-      'href="/"',
-      'href="/remove-video-watermark"',
-      'href="/4k-video-upscaler"',
-      'href="/remove-photo-watermark"',
-      'href="/photo-upscaler"',
-    ]) {
-      assert.ok(rendered.includes(href), `${page.path} missing ${href}`);
+  for (const template of [indexHtml, prodLikeHtml]) {
+    for (const page of pages) {
+      assert.ok(getPhotoPageByPath(page.path));
+      assert.equal(page.faqs.length, 4);
+      const rendered = injectPhotoPageSeo(template, page);
+      assert.ok(rendered.includes(`<title>${page.title}</title>`));
+      assert.ok(rendered.includes(`<meta name="description" content="${page.description}" />`));
+      assert.ok(rendered.includes(`<link rel="canonical" href="https://clearframe.ai.studio${page.path}" />`));
+      assert.ok(rendered.includes('<meta property="og:image" content="https://clearframe.ai.studio/og-card.png" />'));
+      assert.ok(rendered.includes('<meta property="og:image:alt" content="ClearFrame free video and photo watermark remover and upscaler" />'));
+      assert.ok(rendered.includes('<meta name="twitter:image:alt" content="ClearFrame free video and photo watermark remover and upscaler" />'));
+      assert.equal((rendered.match(/<h1>/g) || []).length, 1);
+      assert.ok(rendered.includes(`<h1>${page.h1}</h1>`));
+      assert.ok(rendered.includes('<noscript>'));
+      assert.ok(rendered.includes('"@type":"SoftwareApplication"'));
+      assert.ok(rendered.includes('"@type":"FAQPage"'));
+      assert.equal(rendered.toLowerCase().includes('aggregaterating'), false);
+      assert.equal(rendered.includes('Free Video Watermark Remover &amp; 4K Upscaler'), false);
+      assert.equal(rendered.includes('Is ClearFrame free to use?'), false);
+      assert.equal(rendered.toLowerCase().includes('telea'), false);
+      for (const faq of page.faqs) {
+        assert.ok(rendered.includes(faq.question));
+        assert.ok(rendered.includes(faq.answer));
+      }
+      for (const href of [
+        'href="/"',
+        'href="/remove-video-watermark"',
+        'href="/4k-video-upscaler"',
+        'href="/remove-photo-watermark"',
+        'href="/photo-upscaler"',
+        'href="/privacy.html"',
+        'href="/terms.html"',
+        'href="/about.html"',
+      ]) {
+        assert.ok(rendered.includes(href), `${page.path} missing ${href}`);
+      }
     }
   }
 });

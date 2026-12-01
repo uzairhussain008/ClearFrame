@@ -152,7 +152,7 @@ export const Footer: React.FC = () => {
             <ClearFrameLogo variant="light" size="md" />
           </a>
           <p className="text-sm text-slate-600">
-            Free 4K video watermark remover &amp; upscaler · Up to 300 MB · No external APIs
+            Free video and photo watermark remover and upscaler · Videos up to 300 MB · Photos up to 25 MB
           </p>
         </div>
 

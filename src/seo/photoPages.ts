@@ -57,7 +57,7 @@ export const PHOTO_PAGES: Record<'/remove-photo-watermark' | '/photo-upscaler', 
         num: '03.',
         title: 'Compare & download PNG',
         description:
-          'Inspect the Telea inpainted result with the before/after slider and download your clean PNG.',
+          'Inspect the inpainted result with the before/after slider and download your clean PNG.',
       },
     ],
     faqs: [
@@ -78,7 +78,7 @@ export const PHOTO_PAGES: Record<'/remove-photo-watermark' | '/photo-upscaler', 
       {
         question: 'Are photos uploaded to a server or processed in the browser?',
         answer:
-          'Your photos are processed 100% locally in your browser using client-side Telea inpainting and are never uploaded to any server.',
+          'Your photos are processed 100% locally in your browser using patch-based inpainting (with an optional HD AI mode) and are never uploaded to any server.',
       },
     ],
   },
@@ -206,7 +206,7 @@ function renderPhotoStaticBody(page: PhotoPageData, useH1: boolean): string {
     </section>
   </main>
   <footer>
-    <span>ClearFrame</span>
+    <span>ClearFrame — Free video and photo watermark remover and upscaler · Videos up to 300 MB · Photos up to 25 MB</span>
     <nav aria-label="Footer links">
       <a href="/">Home</a> ·
       <a href="/remove-video-watermark">Video Watermark</a> ·
@@ -294,6 +294,10 @@ export function injectPhotoPageSeo(
     `<meta property="og:image" content="${escapedImage}" />`
   );
   html = html.replace(
+    /<meta\s+property="og:image:alt"[^>]*>/i,
+    '<meta property="og:image:alt" content="ClearFrame free video and photo watermark remover and upscaler" />'
+  );
+  html = html.replace(
     /<meta\s+name="twitter:title"[^>]*>/i,
     `<meta name="twitter:title" content="${escapedTitle}" />`
   );
@@ -306,16 +310,17 @@ export function injectPhotoPageSeo(
     `<meta name="twitter:image" content="${escapedImage}" />`
   );
   html = html.replace(
+    /<meta\s+name="twitter:image:alt"[^>]*>/i,
+    '<meta name="twitter:image:alt" content="ClearFrame free video and photo watermark remover and upscaler" />'
+  );
+  html = html.replace(
     /<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/i,
     `<script type="application/ld+json">${jsonLd}</script>`
   );
 
   const staticReplacement = `<div id="root">${renderPhotoStaticBody(page, true)}</div>\n    <noscript>${renderPhotoStaticBody(page, false)}</noscript>`;
-  if (/<div\s+id="root">[\s\S]*?<\/noscript>\s*(?=<script\s+type="module")/i.test(html)) {
-    html = html.replace(
-      /<div\s+id="root">[\s\S]*?<\/noscript>\s*(?=<script\s+type="module")/i,
-      `${staticReplacement}\n    `
-    );
+  if (/<div\s+id="root">[\s\S]*?<\/noscript>/i.test(html)) {
+    html = html.replace(/<div\s+id="root">[\s\S]*?<\/noscript>/i, staticReplacement);
   } else {
     html = html.replace(/<div\s+id="root">[\s\S]*?<\/div>/i, staticReplacement);
   }

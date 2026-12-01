@@ -71,20 +71,45 @@ test('injectLandingPageSeo injects hardcoded https://clearframe.ai.studio URLs a
   process.env.APP_URL = 'https://clearframe-751876293904.asia-south1.run.app';
   try {
     const indexHtml = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
-    for (const routePath of ['/remove-video-watermark', '/4k-video-upscaler'] as const) {
-      const page = getLandingPageByPath(routePath);
-      assert.ok(page);
-      const rendered = injectLandingPageSeo(indexHtml, page);
+    // Simulate Vite production build where <script type="module"> is moved into <head>
+    const prodLikeHtml = indexHtml.replace(
+      /<script type="module" src="\/src\/main\.tsx"><\/script>\s*/i,
+      ''
+    );
 
-      assert.equal(rendered.includes('run.app'), false);
-      assert.ok(rendered.includes(`<title>${page.title}</title>`));
-      assert.ok(rendered.includes(`<meta name="description" content="${page.description}" />`));
-      assert.ok(rendered.includes(`<link rel="canonical" href="https://clearframe.ai.studio${routePath}" />`));
-      assert.ok(rendered.includes(`<meta property="og:url" content="https://clearframe.ai.studio${routePath}" />`));
-      assert.ok(rendered.includes('<meta property="og:image" content="https://clearframe.ai.studio/og-card.png" />'));
-      assert.equal((rendered.match(/<h1\b/g) || []).length, 1);
-      assert.ok(rendered.includes('href="/"'));
-      assert.ok(rendered.includes(page.h1));
+    for (const template of [indexHtml, prodLikeHtml]) {
+      for (const routePath of ['/remove-video-watermark', '/4k-video-upscaler'] as const) {
+        const page = getLandingPageByPath(routePath);
+        assert.ok(page);
+        const rendered = injectLandingPageSeo(template, page);
+
+        assert.equal(rendered.includes('run.app'), false);
+        assert.ok(rendered.includes(`<title>${page.title}</title>`));
+        assert.ok(rendered.includes(`<meta name="description" content="${page.description}" />`));
+        assert.ok(rendered.includes(`<link rel="canonical" href="https://clearframe.ai.studio${routePath}" />`));
+        assert.ok(rendered.includes(`<meta property="og:url" content="https://clearframe.ai.studio${routePath}" />`));
+        assert.ok(rendered.includes('<meta property="og:image" content="https://clearframe.ai.studio/og-card.png" />'));
+        assert.ok(rendered.includes('<meta property="og:image:alt" content="ClearFrame free video and photo watermark remover and upscaler" />'));
+        assert.ok(rendered.includes('<meta name="twitter:image:alt" content="ClearFrame free video and photo watermark remover and upscaler" />'));
+        assert.equal((rendered.match(/<h1\b/g) || []).length, 1);
+        assert.ok(rendered.includes('"@type":"SoftwareApplication"'));
+        assert.ok(rendered.includes('"@type":"FAQPage"'));
+        assert.equal(rendered.includes('Free Video Watermark Remover &amp; 4K Upscaler'), false);
+        assert.equal(rendered.includes('Is ClearFrame free to use?'), false);
+        for (const href of [
+          'href="/"',
+          'href="/remove-video-watermark"',
+          'href="/4k-video-upscaler"',
+          'href="/remove-photo-watermark"',
+          'href="/photo-upscaler"',
+          'href="/privacy.html"',
+          'href="/terms.html"',
+          'href="/about.html"',
+        ]) {
+          assert.ok(rendered.includes(href), `${routePath} missing ${href}`);
+        }
+        assert.ok(rendered.includes(page.h1));
+      }
     }
   } finally {
     if (prevAppUrl === undefined) {

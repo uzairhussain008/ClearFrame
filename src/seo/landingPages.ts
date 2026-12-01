@@ -12,6 +12,8 @@ export interface LandingPageData {
   path: '/remove-video-watermark' | '/4k-video-upscaler';
   title: string;
   description: string;
+  softwareName: string;
+  featureList: string[];
   navLabel: string;
   eyebrow: string;
   h1: string;
@@ -22,7 +24,7 @@ export interface LandingPageData {
 }
 
 export const SITE_URL = 'https://clearframe.ai.studio';
-export const LAST_MODIFIED = '2026-11-25';
+export const LAST_MODIFIED = '2026-11-30';
 
 export const LANDING_PAGES: Record<'/remove-video-watermark' | '/4k-video-upscaler', LandingPageData> = {
   '/remove-video-watermark': {
@@ -30,6 +32,13 @@ export const LANDING_PAGES: Record<'/remove-video-watermark' | '/4k-video-upscal
     title: 'Remove Watermark from Video Free Online | ClearFrame',
     description:
       'Remove watermark from video free online up to 300 MB. Cleanly erase logos and text from MP4, MOV, WebM, and MKV files with no signup and no export watermark.',
+    softwareName: 'ClearFrame Video Watermark Remover',
+    featureList: [
+      'Free online video watermark removal up to 300 MB',
+      'Supports MP4, MOV, WebM, and MKV video files',
+      'Smart Inpaint, Soft Blur, and Mosaic removal modes with timestamps',
+      'Original audio preserved with no signup or export watermark',
+    ],
     navLabel: 'Remove Watermark',
     eyebrow: 'Free Online Video Watermark Remover',
     h1: 'Remove Watermark from Video Free Without Quality Loss',
@@ -82,6 +91,13 @@ export const LANDING_PAGES: Record<'/remove-video-watermark' | '/4k-video-upscal
     title: 'Upscale Video to 4K Online Free | ClearFrame',
     description:
       'Upscale video to 4K online free up to 300 MB. Enhance video resolution to 1080p, 2K, or 4K UHD across MP4, MOV, WebM, and MKV with no signup or watermark.',
+    softwareName: 'ClearFrame 4K Video Upscaler',
+    featureList: [
+      'Upscale MP4, MOV, WebM, and MKV videos up to 300 MB to 1080p, 2K, or 4K UHD',
+      'Built-in CPU NNEDI3 + Lanczos pipeline and browser WebGPU AI upscaling',
+      'Preserves original aspect ratio and source audio track',
+      'No signup, no credits, and no export watermark',
+    ],
     navLabel: '4K Upscaler',
     eyebrow: 'Free Online 4K Video Upscaler',
     h1: 'Upscale Video to 4K Online Free with Sharp Detail',
@@ -216,18 +232,20 @@ export function renderLandingPageHtml(page: LandingPageData, useH1: boolean = tr
     : `<p class="mt-3 font-display font-bold tracking-tight text-slate-50 text-center"><strong>${escapeHtml(page.h1)}</strong></p>`;
 
   return `<div class="flex min-h-screen flex-col bg-[#0B1120] text-slate-50">
-  <header class="border-b border-slate-800/80 bg-[#0B1120]">
-    <div class="mx-auto flex max-w-[1200px] items-center justify-between gap-8 px-4 py-4 sm:px-6">
-      <a href="/" aria-label="ClearFrame Home" class="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0">
+  <header class="sticky top-0 z-50 w-full border-b border-slate-800/80 bg-[#0B1120]">
+    <div class="mx-auto flex w-full max-w-[1200px] items-center justify-between gap-8 px-4 py-4 sm:px-6">
+      <a href="/" aria-label="ClearFrame Home" class="inline-flex items-center gap-2.5 whitespace-nowrap flex-shrink-0">
         <span class="font-display text-lg font-bold tracking-tight text-slate-50">ClearFrame</span>
       </a>
-      <nav aria-label="Primary navigation" class="hidden xl:flex items-center gap-7 text-sm font-medium text-slate-300">
+      <nav aria-label="Primary navigation" class="hidden xl:flex items-center gap-6 text-sm font-medium text-slate-300">
         <a href="/" class="hover:text-sky-400 transition-colors whitespace-nowrap shrink-0">Workspace</a>
         <a href="/remove-video-watermark" class="hover:text-sky-400 transition-colors whitespace-nowrap shrink-0">Remove Watermark</a>
         <a href="/4k-video-upscaler" class="hover:text-sky-400 transition-colors whitespace-nowrap shrink-0">4K Upscaler</a>
+        <a href="/remove-photo-watermark" class="hover:text-sky-400 transition-colors whitespace-nowrap shrink-0">Photo Watermark</a>
+        <a href="/photo-upscaler" class="hover:text-sky-400 transition-colors whitespace-nowrap shrink-0">Photo Upscaler</a>
       </nav>
-      <div class="shrink-0">
-        <a href="/" class="inline-flex min-h-[40px] items-center justify-center rounded-lg bg-sky-500 px-4 py-2 text-sm font-semibold text-slate-950 transition-colors hover:bg-sky-400 whitespace-nowrap shrink-0">${escapeHtml(page.ctaLabel)}</a>
+      <div class="flex-shrink-0">
+        <a href="/" class="inline-flex min-h-[40px] items-center justify-center rounded-lg bg-sky-500 px-4 py-2 text-sm font-semibold text-slate-950 transition-colors hover:bg-sky-400 whitespace-nowrap flex-shrink-0">${escapeHtml(page.ctaLabel)}</a>
       </div>
     </div>
   </header>
@@ -253,12 +271,17 @@ export function renderLandingPageHtml(page: LandingPageData, useH1: boolean = tr
     <div class="mx-auto flex max-w-[1200px] flex-col gap-6 px-4 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-6">
       <div class="space-y-1.5">
         <a href="/" class="inline-flex min-h-[44px] items-center font-display text-lg font-bold tracking-tight text-slate-950">ClearFrame</a>
-        <p class="text-sm text-slate-600">Free 4K video watermark remover &amp; upscaler · Up to 300 MB · No external APIs</p>
+        <p class="text-sm text-slate-600">Free video and photo watermark remover and upscaler · Videos up to 300 MB · Photos up to 25 MB</p>
       </div>
       <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm font-medium text-slate-700">
         <a href="/#workspace" class="inline-flex min-h-[44px] items-center px-1 hover:text-slate-950">Workspace</a>
         <a href="/remove-video-watermark" class="inline-flex min-h-[44px] items-center px-1 hover:text-slate-950">Remove Watermark</a>
         <a href="/4k-video-upscaler" class="inline-flex min-h-[44px] items-center px-1 hover:text-slate-950">4K Upscaler</a>
+        <a href="/remove-photo-watermark" class="inline-flex min-h-[44px] items-center px-1 hover:text-slate-950">Photo Watermark</a>
+        <a href="/photo-upscaler" class="inline-flex min-h-[44px] items-center px-1 hover:text-slate-950">Photo Upscaler</a>
+        <a href="/privacy.html" class="inline-flex min-h-[44px] items-center px-1 hover:text-slate-950">Privacy</a>
+        <a href="/terms.html" class="inline-flex min-h-[44px] items-center px-1 hover:text-slate-950">Terms</a>
+        <a href="/about.html" class="inline-flex min-h-[44px] items-center px-1 hover:text-slate-950">About</a>
         <span class="inline-flex min-h-[44px] items-center text-slate-500">© 2026 ClearFrame</span>
       </nav>
     </div>
@@ -283,11 +306,20 @@ export function injectLandingPageSeo(
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'WebPage',
-        '@id': `${canonicalUrl}#webpage`,
+        '@type': 'SoftwareApplication',
+        '@id': `${canonicalUrl}#app`,
+        name: page.softwareName,
         url: canonicalUrl,
-        name: page.title,
+        image: ogImageUrl,
+        applicationCategory: 'MultimediaApplication',
+        operatingSystem: 'Web',
         description: page.description,
+        featureList: page.featureList,
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+        },
       },
       {
         '@type': 'FAQPage',
@@ -330,6 +362,10 @@ export function injectLandingPageSeo(
     `<meta property="og:image" content="${escapedImage}" />`
   );
   html = html.replace(
+    /<meta\s+property="og:image:alt"[^>]*>/i,
+    '<meta property="og:image:alt" content="ClearFrame free video and photo watermark remover and upscaler" />'
+  );
+  html = html.replace(
     /<meta\s+name="twitter:title"[^>]*>/i,
     `<meta name="twitter:title" content="${escapedTitle}" />`
   );
@@ -342,15 +378,16 @@ export function injectLandingPageSeo(
     `<meta name="twitter:image" content="${escapedImage}" />`
   );
   html = html.replace(
+    /<meta\s+name="twitter:image:alt"[^>]*>/i,
+    '<meta name="twitter:image:alt" content="ClearFrame free video and photo watermark remover and upscaler" />'
+  );
+  html = html.replace(
     /<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/i,
     `<script type="application/ld+json">${jsonLd}</script>`
   );
   const staticReplacement = `<div id="root">${renderLandingPageHtml(page, true)}</div>\n    <noscript>${renderLandingPageHtml(page, false)}</noscript>`;
-  if (/<div\s+id="root">[\s\S]*?<\/noscript>\s*(?=<script\s+type="module")/i.test(html)) {
-    html = html.replace(
-      /<div\s+id="root">[\s\S]*?<\/noscript>\s*(?=<script\s+type="module")/i,
-      `${staticReplacement}\n    `
-    );
+  if (/<div\s+id="root">[\s\S]*?<\/noscript>/i.test(html)) {
+    html = html.replace(/<div\s+id="root">[\s\S]*?<\/noscript>/i, staticReplacement);
   } else {
     html = html.replace(/<div\s+id="root">[\s\S]*?<\/div>/i, staticReplacement);
   }

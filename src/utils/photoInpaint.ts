@@ -1086,7 +1086,7 @@ export function inpaintPhotoPatchBased(options: PatchInpaintOptions): PatchInpai
 
   // Fast Telea fallback for tiny masks (< 28 pixels) or insufficient surrounding area
   if (tightBox.maskCount < 28 || rw < 20 || rh < 20) {
-    onProgress?.(55, 'Running fast Telea fill for tiny mask...');
+    onProgress?.(55, 'Running fast edge-guided fill for tiny mask...');
     const teleaRoi = teleaInpaintRgba(roiRgba, roiMask, rw, rh, 5);
     const grained = addGrain ? applyMatchedSurroundingGrain(teleaRoi, roiMask, rw, rh) : teleaRoi;
     const blended = compositeFeatheredRegion(srcRgba, grained, roiMask, width, paddedBox, featherPx);
@@ -1165,7 +1165,7 @@ export function inpaintPhotoPatchBased(options: PatchInpaintOptions): PatchInpai
       boundingBox: paddedBox,
     };
   } catch {
-    onProgress?.(60, 'Falling back to Telea inpainting...');
+    onProgress?.(60, 'Falling back to fast edge-guided inpainting...');
     const teleaRoi = teleaInpaintRgba(roiRgba, roiMask, rw, rh, 5);
     const grained = addGrain ? applyMatchedSurroundingGrain(teleaRoi, roiMask, rw, rh) : teleaRoi;
     const blended = compositeFeatheredRegion(srcRgba, grained, roiMask, width, paddedBox, featherPx);

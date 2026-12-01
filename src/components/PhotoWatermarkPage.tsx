@@ -504,7 +504,7 @@ export const PhotoWatermarkPage: React.FC = () => {
         cleanedRgba = patchRes.rgba;
         resolvedLabel =
           patchRes.engineUsed === 'telea-fallback'
-            ? 'Telea Fast Fill (Small Mask Fallback)'
+            ? 'Fast Edge-Guided Fill (Small Mask Fallback)'
             : 'PatchMatch Texture Fill + Grain Match';
       }
 
