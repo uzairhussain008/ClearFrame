@@ -231,6 +231,28 @@ export function renderLandingPageHtml(page: LandingPageData, useH1: boolean = tr
     ? `<h1 class="mt-3 font-display font-bold tracking-tight text-slate-50 text-center" style="font-size: clamp(2.2rem, 4.2vw, 3.25rem); line-height: 1.1;">${escapeHtml(page.h1)}</h1>`
     : `<p class="mt-3 font-display font-bold tracking-tight text-slate-50 text-center"><strong>${escapeHtml(page.h1)}</strong></p>`;
 
+  const relatedGuidesLinks =
+    page.path === '/4k-video-upscaler'
+      ? [
+          { label: 'How to Upscale 720p Video to 1080p', href: '/guides/upscale-720p-to-1080p-video' },
+          { label: 'Upscale a Photo 2x or 4x Without Uploading It', href: '/guides/upscale-photo-without-uploading' },
+          { label: 'How to Remove a Logo or Text From Your Own Video', href: '/guides/remove-logo-from-your-own-video' },
+          { label: 'Photo Upscaler', href: '/photo-upscaler' },
+        ]
+      : [
+          { label: 'How to Remove a Logo or Text From Your Own Video', href: '/guides/remove-logo-from-your-own-video' },
+          { label: 'How to Upscale 720p Video to 1080p', href: '/guides/upscale-720p-to-1080p-video' },
+          { label: 'Upscale a Photo 2x or 4x Without Uploading It', href: '/guides/upscale-photo-without-uploading' },
+          { label: '4K Video Upscaler', href: '/4k-video-upscaler' },
+        ];
+
+  const relatedGuidesHtml = relatedGuidesLinks
+    .map(
+      (item) =>
+        `<li><a href="${escapeHtml(item.href)}" class="text-sky-400 hover:text-sky-300 underline underline-offset-2">${escapeHtml(item.label)}</a></li>`
+    )
+    .join('');
+
   return `<div class="flex min-h-screen flex-col bg-[#0B1120] text-slate-50">
   <header class="sticky top-0 z-50 w-full border-b border-slate-800/80 bg-[#0B1120]">
     <div class="mx-auto flex w-full max-w-[1200px] items-center justify-between gap-8 px-4 py-4 sm:px-6">
@@ -263,6 +285,10 @@ export function renderLandingPageHtml(page: LandingPageData, useH1: boolean = tr
       <h2 id="landing-faq-heading" class="font-display text-2xl font-bold tracking-tight text-slate-50">Frequently asked questions</h2>
       <div class="mt-6 divide-y divide-slate-800 overflow-hidden rounded-xl border border-slate-800 bg-[#111A2E]">${faqsHtml}</div>
     </section>
+    <section aria-labelledby="landing-related-guides-heading" class="mt-12 rounded-xl border border-slate-800 bg-[#111A2E] p-6 sm:p-8">
+      <h2 id="landing-related-guides-heading" class="font-display text-2xl font-bold tracking-tight text-slate-50">Related guides</h2>
+      <ul class="mt-4 space-y-2.5 text-sm font-medium text-slate-200">${relatedGuidesHtml}</ul>
+    </section>
     <div class="mt-12 rounded-xl border border-slate-800 bg-[#111A2E] p-6 sm:p-8 text-center">
       <a href="/" class="inline-flex min-h-[48px] items-center justify-center rounded-lg bg-sky-500 px-6 py-3 text-base font-semibold text-slate-950 transition-colors hover:bg-sky-400">${escapeHtml(page.ctaLabel)}</a>
     </div>
@@ -279,6 +305,7 @@ export function renderLandingPageHtml(page: LandingPageData, useH1: boolean = tr
         <a href="/4k-video-upscaler" class="inline-flex min-h-[44px] items-center px-1 hover:text-slate-950">4K Upscaler</a>
         <a href="/remove-photo-watermark" class="inline-flex min-h-[44px] items-center px-1 hover:text-slate-950">Photo Watermark</a>
         <a href="/photo-upscaler" class="inline-flex min-h-[44px] items-center px-1 hover:text-slate-950">Photo Upscaler</a>
+        <a href="/guides" class="inline-flex min-h-[44px] items-center px-1 hover:text-slate-950">Guides</a>
         <a href="/privacy.html" class="inline-flex min-h-[44px] items-center px-1 hover:text-slate-950">Privacy</a>
         <a href="/terms.html" class="inline-flex min-h-[44px] items-center px-1 hover:text-slate-950">Terms</a>
         <a href="/about.html" class="inline-flex min-h-[44px] items-center px-1 hover:text-slate-950">About</a>

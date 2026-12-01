@@ -48,6 +48,35 @@ export const PhotoPageSeoSections: React.FC<PhotoPageSeoSectionsProps> = ({ page
         </div>
       </section>
 
+      <section aria-labelledby="photo-related-guides-heading" className="rounded-xl border border-slate-800 bg-[#111A2E] p-6">
+        <h2
+          id="photo-related-guides-heading"
+          className="font-display text-lg font-semibold tracking-tight text-slate-50"
+        >
+          Related guides
+        </h2>
+        <div className="mt-4 flex flex-wrap gap-3 text-sm font-medium">
+          <a
+            href="/guides/upscale-photo-without-uploading"
+            className="inline-flex min-h-[40px] items-center rounded-lg border border-slate-700 bg-[#0B1120] px-4 py-2 text-slate-200 transition-colors hover:border-sky-500/60 hover:text-sky-300"
+          >
+            Upscale a Photo 2x or 4x Without Uploading It
+          </a>
+          <a
+            href="/guides/upscale-720p-to-1080p-video"
+            className="inline-flex min-h-[40px] items-center rounded-lg border border-slate-700 bg-[#0B1120] px-4 py-2 text-slate-200 transition-colors hover:border-sky-500/60 hover:text-sky-300"
+          >
+            How to Upscale 720p Video to 1080p
+          </a>
+          <a
+            href="/guides/remove-logo-from-your-own-video"
+            className="inline-flex min-h-[40px] items-center rounded-lg border border-slate-700 bg-[#0B1120] px-4 py-2 text-slate-200 transition-colors hover:border-sky-500/60 hover:text-sky-300"
+          >
+            How to Remove a Logo or Text From Your Own Video
+          </a>
+        </div>
+      </section>
+
       <section aria-labelledby="all-tools-heading" className="rounded-xl border border-slate-800 bg-[#111A2E] p-6">
         <h2
           id="all-tools-heading"

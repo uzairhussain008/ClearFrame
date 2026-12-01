@@ -85,6 +85,66 @@ export const InfoSections: React.FC = () => {
         </div>
       </section>
 
+      <section id="tools-and-guides" aria-labelledby="tools-and-guides-heading" className="cv-auto scroll-mt-[88px] rounded-xl border border-slate-800 bg-[#111A2E] p-6 sm:p-8">
+        <h2
+          id="tools-and-guides-heading"
+          className="font-display text-2xl font-bold tracking-tight text-slate-50"
+        >
+          Our tools and guides
+        </h2>
+        <div className="mt-6 grid grid-cols-1 gap-8 md:grid-cols-2">
+          <div>
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-sky-400">
+              Free tools
+            </h3>
+            <ul className="mt-3 space-y-2 text-sm font-medium text-slate-200">
+              <li>
+                <a href="/4k-video-upscaler" className="inline-flex min-h-[36px] items-center hover:text-sky-400 transition-colors">
+                  Free 4K Video Upscaler
+                </a>
+              </li>
+              <li>
+                <a href="/remove-video-watermark" className="inline-flex min-h-[36px] items-center hover:text-sky-400 transition-colors">
+                  Free Video Watermark Remover
+                </a>
+              </li>
+              <li>
+                <a href="/remove-photo-watermark" className="inline-flex min-h-[36px] items-center hover:text-sky-400 transition-colors">
+                  Free Photo Watermark Remover
+                </a>
+              </li>
+              <li>
+                <a href="/photo-upscaler" className="inline-flex min-h-[36px] items-center hover:text-sky-400 transition-colors">
+                  Free AI Photo Upscaler
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-sky-400">
+              Practical guides
+            </h3>
+            <ul className="mt-3 space-y-2 text-sm font-medium text-slate-200">
+              <li>
+                <a href="/guides/upscale-720p-to-1080p-video" className="inline-flex min-h-[36px] items-center hover:text-sky-400 transition-colors">
+                  How to Upscale 720p Video to 1080p (and What to Expect)
+                </a>
+              </li>
+              <li>
+                <a href="/guides/upscale-photo-without-uploading" className="inline-flex min-h-[36px] items-center hover:text-sky-400 transition-colors">
+                  How to Upscale a Photo 2x or 4x Without Uploading It
+                </a>
+              </li>
+              <li>
+                <a href="/guides/remove-logo-from-your-own-video" className="inline-flex min-h-[36px] items-center hover:text-sky-400 transition-colors">
+                  How to Remove a Logo or Text From Your Own Video
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
       {/* Clean Minimal Specs */}
       <section id="specs" aria-labelledby="specs-heading" className="cv-auto scroll-mt-[88px]">
         <h2
@@ -180,6 +240,9 @@ export const Footer: React.FC = () => {
           </a>
           <a href="/#faq" className="inline-flex min-h-[44px] items-center px-1 hover:text-slate-950 transition-colors whitespace-nowrap">
             FAQ
+          </a>
+          <a href="/guides" className="inline-flex min-h-[44px] items-center px-1 hover:text-slate-950 transition-colors whitespace-nowrap">
+            Guides
           </a>
           <a href="/privacy.html" className="inline-flex min-h-[44px] items-center px-1 hover:text-slate-950 transition-colors whitespace-nowrap">
             Privacy

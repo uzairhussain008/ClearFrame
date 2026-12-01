@@ -242,6 +242,61 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ page }) => {
           </div>
         </section>
 
+        <section
+          aria-labelledby="landing-related-guides-heading"
+          className="mt-12 rounded-xl border border-slate-800 bg-[#111A2E] p-6 sm:p-8"
+        >
+          <h2
+            id="landing-related-guides-heading"
+            className="font-display text-2xl font-bold tracking-tight text-slate-50"
+          >
+            Related guides
+          </h2>
+          <ul className="mt-4 flex flex-wrap gap-3 text-sm font-medium">
+            {(page.path === '/4k-video-upscaler'
+              ? [
+                  {
+                    label: 'How to Upscale 720p Video to 1080p',
+                    href: '/guides/upscale-720p-to-1080p-video',
+                  },
+                  {
+                    label: 'Upscale a Photo 2x or 4x Without Uploading It',
+                    href: '/guides/upscale-photo-without-uploading',
+                  },
+                  {
+                    label: 'How to Remove a Logo or Text From Your Own Video',
+                    href: '/guides/remove-logo-from-your-own-video',
+                  },
+                  { label: 'Photo Upscaler', href: '/photo-upscaler' },
+                ]
+              : [
+                  {
+                    label: 'How to Remove a Logo or Text From Your Own Video',
+                    href: '/guides/remove-logo-from-your-own-video',
+                  },
+                  {
+                    label: 'How to Upscale 720p Video to 1080p',
+                    href: '/guides/upscale-720p-to-1080p-video',
+                  },
+                  {
+                    label: 'Upscale a Photo 2x or 4x Without Uploading It',
+                    href: '/guides/upscale-photo-without-uploading',
+                  },
+                  { label: '4K Video Upscaler', href: '/4k-video-upscaler' },
+                ]
+            ).map((item) => (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  className="inline-flex min-h-[44px] items-center rounded-lg border border-slate-700 bg-[#0B1120] px-4 py-2 text-slate-200 transition-colors hover:border-sky-500/60 hover:text-sky-300"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <div className="mt-12 rounded-xl border border-slate-800 bg-[#111A2E] p-6 sm:p-8 text-center">
           <a
             href="/"

@@ -3,14 +3,17 @@ import App from './App.tsx';
 import { LandingPageView } from './components/LandingPageView.tsx';
 import { PhotoWatermarkPage } from './components/PhotoWatermarkPage.tsx';
 import { PhotoUpscalerPage } from './components/PhotoUpscalerPage.tsx';
+import { GuidePageView } from './components/GuidePageView.tsx';
 import { getLandingPageByPath } from './seo/landingPages.ts';
 import { getPhotoPageByPath } from './seo/photoPages.ts';
+import { getGuidePageByPath } from './seo/guidePages.ts';
 import './index.css';
 
 const landingPage = getLandingPageByPath(window.location.pathname);
 const photoPage = getPhotoPageByPath(window.location.pathname);
+const guidePage = getGuidePageByPath(window.location.pathname);
 
-if (!landingPage && !photoPage) {
+if (!landingPage && !photoPage && !guidePage) {
   // Dynamically align canonical and OpenGraph URLs with the active origin
   const canonicalUrl = `${window.location.origin}${window.location.pathname}`;
   const existingCanonical = document.querySelector('link[rel="canonical"]');
@@ -42,6 +45,9 @@ function renderActiveRoute() {
   }
   if (landingPage) {
     return <LandingPageView page={landingPage} />;
+  }
+  if (guidePage) {
+    return <GuidePageView page={guidePage} />;
   }
   return <App />;
 }

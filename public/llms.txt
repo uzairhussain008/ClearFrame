@@ -17,3 +17,9 @@
 - [Privacy Policy](https://clearframe.ai.studio/privacy.html): Honest explanation of video upload, 15-minute auto-deletion, and 100% local browser processing for photo tools.
 - [Terms of Use](https://clearframe.ai.studio/terms.html): Acceptable use policy requiring ownership or rights to processed videos and photos.
 - [About & Contact](https://clearframe.ai.studio/about.html): Overview of ClearFrame and support contact details.
+
+## Guides
+- [ClearFrame Guides](https://clearframe.ai.studio/guides): Practical guides for video and photo upscaling and removing logos from your own videos.
+- [How to Upscale 720p Video to 1080p (and What to Expect)](https://clearframe.ai.studio/guides/upscale-720p-to-1080p-video): What upscaling really changes and whether to pick CPU or WebGPU AI mode.
+- [How to Upscale a Photo 2x or 4x Without Uploading It](https://clearframe.ai.studio/guides/upscale-photo-without-uploading): How local AI and Lanczos-3 photo upscaling work in your browser up to 25 MB and 8,000 px.
+- [How to Remove a Logo or Text From Your Own Video](https://clearframe.ai.studio/guides/remove-logo-from-your-own-video): How to use Smart Inpaint, Soft Blur, or Mosaic on footage you own or have permission to edit.

@@ -48,6 +48,10 @@ import {
   getPhotoPageByPath,
   injectPhotoPageSeo,
 } from './src/seo/photoPages.ts';
+import {
+  getGuidePageByPath,
+  injectGuidePageSeo,
+} from './src/seo/guidePages.ts';
 
 const SITE_URL = 'https://clearframe.ai.studio';
 const PORT = Number(process.env.PORT || 3000);
@@ -2032,6 +2036,29 @@ async function startServer(): Promise<void> {
         next(err);
       }
     });
+    app.get(
+      [
+        '/guides',
+        '/guides/upscale-720p-to-1080p-video',
+        '/guides/upscale-photo-without-uploading',
+        '/guides/remove-logo-from-your-own-video',
+      ],
+      async (req, res, next) => {
+        const guidePage = getGuidePageByPath(req.path);
+        if (!guidePage) {
+          next();
+          return;
+        }
+        try {
+          const rawHtml = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
+          const transformedHtml = await vite.transformIndexHtml(req.originalUrl, rawHtml);
+          const pageHtml = injectGuidePageSeo(transformedHtml, guidePage, SITE_URL);
+          res.status(200).setHeader('Content-Type', 'text/html; charset=utf-8').send(pageHtml);
+        } catch (err) {
+          next(err);
+        }
+      }
+    );
     app.use((req, res, next) => {
       if ((req.method === 'GET' || req.method === 'HEAD') && (req.path === '/' || req.path === '/index.html')) {
         res.setHeader('Link', `<${SITE_URL}/.well-known/ard.json>; rel="ard"`);
@@ -2088,6 +2115,28 @@ async function startServer(): Promise<void> {
       );
       res.type('text/html; charset=utf-8').send(injectPhotoPageSeo(cachedIndexHtml, photoPage, SITE_URL));
     });
+
+    app.get(
+      [
+        '/guides',
+        '/guides/upscale-720p-to-1080p-video',
+        '/guides/upscale-photo-without-uploading',
+        '/guides/remove-logo-from-your-own-video',
+      ],
+      (req, res) => {
+        const guidePage = getGuidePageByPath(req.path);
+        if (!guidePage || !cachedIndexHtml) {
+          sendLocalizedIndexHtml(req, res);
+          return;
+        }
+        res.setHeader('Cache-Control', 'no-cache');
+        res.setHeader(
+          'X-Robots-Tag',
+          'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+        );
+        res.type('text/html; charset=utf-8').send(injectGuidePageSeo(cachedIndexHtml, guidePage, SITE_URL));
+      }
+    );
 
     app.get('/', sendLocalizedIndexHtml);
     app.get('/index.html', sendLocalizedIndexHtml);

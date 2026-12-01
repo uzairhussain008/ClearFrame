@@ -204,6 +204,16 @@ function renderPhotoStaticBody(page: PhotoPageData, useH1: boolean): string {
       <h2>Frequently Asked Questions</h2>
       ${faqsHtml}
     </section>
+    <section>
+      <h2>Related guides</h2>
+      <ul>
+        <li><a href="/guides/upscale-photo-without-uploading">Upscale a Photo 2x or 4x Without Uploading It</a></li>
+        <li><a href="/guides/upscale-720p-to-1080p-video">How to Upscale 720p Video to 1080p</a></li>
+        <li><a href="/guides/remove-logo-from-your-own-video">How to Remove a Logo or Text From Your Own Video</a></li>
+        <li><a href="/remove-video-watermark">Remove Video Watermark</a></li>
+        <li><a href="/4k-video-upscaler">4K Video Upscaler</a></li>
+      </ul>
+    </section>
   </main>
   <footer>
     <span>ClearFrame — Free video and photo watermark remover and upscaler · Videos up to 300 MB · Photos up to 25 MB</span>
@@ -213,6 +223,7 @@ function renderPhotoStaticBody(page: PhotoPageData, useH1: boolean): string {
       <a href="/4k-video-upscaler">4K Video Upscaler</a> ·
       <a href="/remove-photo-watermark">Photo Watermark</a> ·
       <a href="/photo-upscaler">Photo Upscaler</a> ·
+      <a href="/guides">Guides</a> ·
       <a href="/privacy.html">Privacy</a> ·
       <a href="/terms.html">Terms</a> ·
       <a href="/about.html">About &amp; Contact</a>
